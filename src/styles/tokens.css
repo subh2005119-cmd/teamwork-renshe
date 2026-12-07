@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gov-gradient-primary: linear-gradient(135deg, #4A9FE0 0%, #2979C2 50%, #1565C0 100%);
+  --gov-gradient-sidebar: linear-gradient(180deg, #2E84CE 0%, #206BB4 55%, #14559B 100%);
+  --gov-bg-canvas: #E2EEF8;
+  --gov-bg-panel: #E7F0F9;
+  --gov-surface-card: #F4F9FD;
+  --gov-border-default: #C4DAEE;
+  --gov-text-primary: #0E2A47;
+  --gov-text-secondary: #476582;
+}
+
+/* 全量级联适老化大字模式：通过根 font-size 缩放，让全站所有 rem 字号、表单、导航与弹窗同步放大 */
+html {
+  font-size: 16px;
+}
+
+html[data-elderly="true"] {
+  font-size: 19.5px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  color: var(--gov-text-primary);
+  background-color: var(--gov-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gov-blue-bg {
+  background: var(--gov-gradient-primary);
+}
+
+.gov-sidebar-bg {
+  background: var(--gov-gradient-sidebar);
+}
+
+/* 原版政务背景图防变形层：严格使用 cover + no-repeat，严禁压缩变形 */
+.gov-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/gov-bg-pattern.png');
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gov-bg-login {
+  background-position: 42% 48%;
+  opacity: 0.42;
+}
+
+.gov-bg-top-slice {
+  background-position: center 24%;
+  opacity: 0.38;
+}
+
+.gov-bg-header-strip {
+  background-position: center 18%;
+  opacity: 0.34;
+}
+
+.gov-surface {
+  background-color: #F4F9FD;
+  border: 1px solid #C4DAEE;
+  box-shadow: 0 3px 10px rgba(21, 101, 192, 0.07);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gov-surface-hover:hover {
+  background-color: #FAFDFE;
+  border-color: #4A9FE0;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(21, 101, 192, 0.14);
+}
+
+/* 右列后台管理区卡片：略带青灰稳重质感，与左列清亮便民专区形成清晰区分 */
+.gov-admin-card {
+  background-color: #EFF4FA;
+  border: 1px solid #BDCDE0;
+  box-shadow: 0 2px 8px rgba(15, 42, 71, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.gov-admin-card:hover {
+  background-color: #F7FAFD;
+  border-color: #5C83B0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 42, 71, 0.11);
+}
+
+.brand-mark {
+  filter: drop-shadow(0 2px 6px rgba(10, 40, 85, 0.26));
+  object-fit: contain;
+}
+
+/* 适老化大字模式下放大主按钮与输入热区 */
+html[data-elderly="true"] .gov-btn {
+  min-height: 3rem;
+}
+
+@keyframes wavePulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  animation: wavePulse 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* A4 社区便民咨询单专属打印排版 */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+}
