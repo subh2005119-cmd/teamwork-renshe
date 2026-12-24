@@ -1,0 +1,140 @@
+import { Button } from '@/components/ui/button';
+import { Form } from '@/components/ui/form';
+import { Separator } from '@/components/ui/separator';
+import { DatasetMetadata } from '@/constants/chat';
+import { useFetchDialog, useSetDialog } from '@/hooks/use-chat-request';
+import {
+  removeUselessFieldsFromValues,
+  setLLMSettingEnabledValues,
+} from '@/utils/form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { isEmpty, omit } from 'lodash';
+import { X } from 'lucide-react';
+import { useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router';
+import { z } from 'zod';
+import ChatBasicSetting from './chat-basic-settings';
+import { ChatModelSettings } from './chat-model-settings';
+import { ChatPromptEngine } from './chat-prompt-engine';
+import { SavingButton } from './saving-button';
+import { useChatSettingSchema } from './use-chat-setting-schema';
+
+type ChatSettingsProps = { switchSettingVisible(): void };
+export function ChatSettings({ switchSettingVisible }: ChatSettingsProps) {
+  const formSchema = useChatSettingSchema();
+  const { data } = useFetchDialog();
+  const { setDialog, loading } = useSetDialog();
+  const { id } = useParams();
+  const { t } = useTranslation();
+
+  type FormSchemaType = z.infer<typeof formSchema>;
+
+  const form = useForm<FormSchemaType>({
+    resolver: zodResolver(formSchema),
+    shouldUnregister: false,
+    defaultValues: {
+      name: '',
+      icon: '',
+      description: '',
+      kb_ids: [],
+      prompt_config: {
+        quote: true,
+        keyword: false,
+        tts: true,
+        use_kg: false,
+        refine_multiturn: true,
+        system: '',
+        parameters: [],
+        reasoning: false,
+        cross_languages: [],
+        toc_enhance: false,
+      },
+      top_n: 8,
+      similarity_threshold: 0.2,
+      vector_similarity_weight: 0.2,
+      top_k: 1024,
+      meta_data_filter: {
+        method: DatasetMetadata.Disabled,
+        manual: [],
+      },
+    },
+  });
+
+  async function onSubmit(values: FormSchemaType) {
+    const nextValues: Record<string, any> = removeUselessFieldsFromValues(
+      values,
+      'llm_setting.',
+    );
+
+    setDialog({
+      ...omit(data, 'operator_permission'),
+      ...nextValues,
+      dialog_id: id,
+    });
+  }
+
+  useEffect(() => {
+    const llmSettingEnabledValues = setLLMSettingEnabledValues(
+      data.llm_setting,
+    );
+
+    const nextData = {
+      ...data,
+      ...llmSettingEnabledValues,
+    };
+
+    if (!isEmpty(data)) {
+      const currentKbIds = form.getValues('kb_ids') || [];
+      form.reset(nextData as FormSchemaType);
+      // Preserve auto-selected knowledge base if it was set before reset
+      if (currentKbIds.length > 0) {
+        const resetKbIds = form.getValues('kb_ids') || [];
+        if (resetKbIds.length === 0) {
+          form.setValue('kb_ids', currentKbIds);
+        }
+      }
+    }
+  }, [data, form]);
+
+  return (
+    <section className="flex w-full min-w-0 flex-col p-5 lg:w-[360px]">
+      <div className="flex justify-between items-center text-base pb-2">
+        {t('chat.chatSetting')}
+        <button
+          type="button"
+          aria-label="关闭问答设置"
+          className="rounded-md p-1.5"
+          onClick={switchSettingVisible}
+        >
+          <X className="size-4" />
+        </button>
+      </div>
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="flex-1 flex flex-col min-h-0"
+        >
+          <section className="space-y-6 overflow-auto flex-1 pr-4 min-h-0">
+            <ChatBasicSetting></ChatBasicSetting>
+            <Separator />
+            <ChatPromptEngine></ChatPromptEngine>
+            <Separator />
+            <ChatModelSettings></ChatModelSettings>
+          </section>
+          <div className="space-x-5 text-right pt-4">
+            <Button
+              type="button"
+              variant={'outline'}
+              onClick={switchSettingVisible}
+            >
+              {t('chat.cancel')}
+            </Button>
+            <SavingButton loading={loading}></SavingButton>
+          </div>
+        </form>
+      </Form>
+    </section>
+  );
+}

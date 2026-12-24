@@ -1,0 +1,35 @@
+.filterBar {
+  margin-bottom: 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  > div:first-child {
+    min-width: 0;
+    font-size: 1.15rem;
+  }
+
+  > div:last-child {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  input {
+    height: 2.5rem;
+    width: 16rem;
+    border-radius: 0.75rem;
+  }
+
+  @media (max-width: 639px) {
+    align-items: stretch;
+    flex-direction: column;
+
+    > div:last-child > div:has(input) {
+      flex: 1;
+      min-width: 8rem;
+    }
+
+    input {
+      width: 100%;
+    }
+  }
+}

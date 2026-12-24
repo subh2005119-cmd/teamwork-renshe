@@ -28,15 +28,18 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Build for GitHub Pages
         env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
+          VITE_BASE_URL: /${{ github.event.repository.name }}/
           VITE_USE_HASH_ROUTER: 'true'
+          VITE_STATIC_DEMO: 'true'
+          NODE_OPTIONS: '--max-old-space-size=6144'
         run: |
           npm run build
           cp dist/index.html dist/404.html
+          touch dist/.nojekyll
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

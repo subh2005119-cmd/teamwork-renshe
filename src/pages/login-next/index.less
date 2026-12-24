@@ -1,0 +1,66 @@
+.gov-login {
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
+
+  .gov-login-brand,
+  .gov-login-workspace {
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  .gov-login-workspace {
+    background: var(--gov-bg-canvas);
+  }
+
+  .gov-login-password-input {
+    display: flex;
+    width: 100%;
+    border: 1px solid var(--border-button);
+    background: var(--bg-input);
+    padding: 0.625rem 2.75rem 0.625rem 0.75rem;
+    color: var(--gov-text);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+      color: var(--text-disabled);
+    }
+
+    &:focus-visible {
+      border-color: #2979c2;
+      box-shadow: 0 0 0 1px #2979c2;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .gov-login-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    display: inline-flex;
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.5rem;
+    color: var(--gov-muted);
+    transform: translateY(-50%);
+
+    &:hover {
+      background: var(--gov-bg-panel);
+      color: var(--gov-text);
+    }
+  }
+}
+
+@media (min-width: 1024px) {
+  .gov-login-brand {
+    min-height: 100dvh;
+  }
+}
