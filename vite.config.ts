@@ -37,7 +37,7 @@ export default defineConfig(({ mode, command }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
-        '@parent': path.resolve(__dirname, '../'),
+        '@parent': path.resolve(__dirname, './'),
       },
     },
     css: {
@@ -45,7 +45,7 @@ export default defineConfig(({ mode, command }) => {
       modules: {
         localsConvention: 'camelCase',
       },
-      postcss: './postcss.config.js',
+      postcss: './postcss.config.cjs',
       preprocessorOptions: {
         less: {
           javascriptEnabled: true,
