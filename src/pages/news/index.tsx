@@ -13,7 +13,7 @@ import {
   Newspaper,
   Tag,
 } from 'lucide-react';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 
 const TOPIC_KEYS: NewsTopicKey[] = ['social', 'medical', 'employment'];
@@ -42,20 +42,44 @@ export default function NewsPage() {
   const selectedArticleId = searchParams.get('article') || articles[0]?.id;
   const activeArticle =
     articles.find((item) => item.id === selectedArticleId) || articles[0];
+  const hasExplicitArticle = Boolean(searchParams.get('article'));
+  const [mobileView, setMobileView] = useState<'list' | 'detail'>(() =>
+    hasExplicitArticle ? 'detail' : 'list',
+  );
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMobileView(searchParams.get('article') ? 'detail' : 'list');
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [activeTopic, searchParams]);
 
   const handleSelectTopic = (nextTopic: NewsTopicKey) => {
+    setMobileView('list');
     navigate(`/news/${nextTopic}`);
   };
 
   const handleSelectArticle = (articleId: string) => {
+    setMobileView('detail');
     setSearchParams({ article: articleId });
+    mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToList = () => {
+    setMobileView('list');
+    if (searchParams.get('article')) {
+      setSearchParams({});
+    }
+    mainRef.current?.scrollTo({ top: 0 });
   };
 
   return (
     <section className="gov-app flex h-full min-h-0 flex-col">
       <Header />
-      <main className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-4 overflow-auto px-4 py-5 sm:px-6">
-        <div className="gov-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5 sm:px-5">
+      <main
+        ref={mainRef}
+        className="mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-3 overflow-auto px-3 py-3.5 sm:gap-4 sm:px-6 sm:py-5"
+      >
+        <div className="gov-surface flex flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3.5">
           <div className="flex flex-wrap items-center gap-2">
             {TOPIC_KEYS.map((key) => {
               const meta = NEWS_TOPICS[key];
@@ -86,7 +110,11 @@ export default function NewsPage() {
         </div>
 
         <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
-          <aside className="gov-surface flex flex-col gap-3 rounded-2xl p-4 lg:col-span-5">
+          <aside
+            className={`gov-surface flex-col gap-3 rounded-2xl p-3.5 sm:p-4 lg:col-span-5 ${
+              mobileView === 'detail' ? 'hidden lg:flex' : 'flex'
+            }`}
+          >
             <div className="border-b border-[var(--gov-border)] pb-3">
               <h1 className="text-base font-bold text-[var(--gov-text)]">
                 {topicMeta.label}
@@ -136,7 +164,24 @@ export default function NewsPage() {
             </div>
           </aside>
 
-          <article className="gov-surface rounded-2xl p-6 sm:p-8 lg:col-span-7">
+          <article
+            className={`gov-surface rounded-2xl p-4 sm:p-8 lg:col-span-7 ${
+              mobileView === 'list' ? 'hidden lg:block' : 'block'
+            }`}
+          >
+            <div className="mb-4 flex items-center justify-between border-b border-[var(--gov-border)] pb-3 lg:hidden">
+              <button
+                type="button"
+                onClick={handleBackToList}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--gov-border)] bg-[#f4f9fd] px-3 py-1.5 text-xs font-semibold text-[#1558a0] hover:bg-[#dceeff]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>返回资讯列表</span>
+              </button>
+              <span className="text-xs text-[var(--gov-muted)]">
+                {topicMeta.shortLabel}
+              </span>
+            </div>
             {activeArticle ? (
               <div className="space-y-5">
                 <div className="border-b border-[var(--gov-border)] pb-4">

@@ -85,17 +85,22 @@ export default function ListFilterBar({
   }, [value]);
 
   return (
-    <div className={cn('flex justify-between mb-5 items-center', className)}>
-      <div className="text-2xl font-semibold flex items-center gap-2.5">
+    <div
+      className={cn(
+        'flex flex-wrap justify-between gap-3 mb-5 items-center',
+        className,
+      )}
+    >
+      <div className="text-xl sm:text-2xl font-semibold flex items-center gap-2.5 min-w-0">
         {typeof icon === 'string' ? (
           // <IconFont name={icon} className="size-6"></IconFont>
           <HomeIcon name={`${icon}`} width={'32'} />
         ) : (
           icon
         )}
-        {leftPanel || title}
+        <span className="truncate">{leftPanel || title}</span>
       </div>
-      <div className="flex gap-5 items-center">
+      <div className="flex flex-wrap gap-2.5 sm:gap-4 items-center w-full sm:w-auto">
         {preChildren}
         {showFilter && (
           <FilterPopover
@@ -112,7 +117,7 @@ export default function ListFilterBar({
         <SearchInput
           value={searchString}
           onChange={onSearchChange}
-          className="w-32"
+          className="min-w-0 flex-1 sm:w-36 sm:flex-none"
         ></SearchInput>
         {children}
       </div>

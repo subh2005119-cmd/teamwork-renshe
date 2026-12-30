@@ -25,6 +25,7 @@ export enum Routes {
   Chats = '/next-chats',
   Chat = '/next-chat',
   Materials = '/materials',
+  FormVerify = '/form-verify',
   News = '/news',
   Files = '/files',
   DataManagement = '/data-management',
@@ -107,6 +108,12 @@ const routeConfig = [
   {
     path: '/document/:id',
     Component: lazy(() => import('@/pages/document-viewer')),
+    layout: false,
+    errorElement: <FallbackComponent />,
+  },
+  {
+    path: Routes.FormVerify,
+    Component: lazy(() => import('@/pages/form-verify')),
     layout: false,
     errorElement: <FallbackComponent />,
   },

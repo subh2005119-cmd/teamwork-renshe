@@ -279,14 +279,14 @@ export function SingleChatBox({
         ref={messageContainerRef}
         className={
           isServiceHall
-            ? 'min-h-0 flex-1 overflow-auto p-4 sm:p-6'
-            : 'min-h-0 flex-1 overflow-auto'
+            ? 'min-h-0 min-w-0 flex-1 overflow-auto p-3 sm:p-6'
+            : 'min-h-0 min-w-0 flex-1 overflow-auto'
         }
       >
         {!hasUserMessages &&
           (welcomeConfig ? (
-            <div className="mx-auto max-w-3xl py-4">
-              <div className="rounded-2xl border border-[var(--gov-border)] bg-white p-5 shadow-sm sm:p-6">
+            <div className="mx-auto max-w-3xl py-2 sm:py-4">
+              <div className="rounded-2xl border border-[var(--gov-border)] bg-white p-4 shadow-sm sm:p-6">
                 <h2 className="text-lg font-bold text-[var(--gov-text)]">
                   您好，欢迎使用{welcomeConfig.welcomeTitle}
                 </h2>

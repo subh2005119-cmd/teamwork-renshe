@@ -179,7 +179,13 @@ function mountStaticDemoBar() {
       color: #6a450c;
       font: 13px/1.3 system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
     }
-    .renshe-demo-bar > div { display: flex; flex-shrink: 0; gap: 14px; }
+    .renshe-demo-bar > span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .renshe-demo-bar > div { display: flex; flex-shrink: 0; gap: 14px; align-items: center; }
     .renshe-demo-bar button {
       padding: 4px 0;
       color: inherit;
@@ -189,9 +195,17 @@ function mountStaticDemoBar() {
       background: transparent;
       border: 0;
       cursor: pointer;
+      white-space: nowrap;
     }
     @media print { .renshe-demo-bar { display: none !important; } body.renshe-demo { padding-top: 0 !important; } }
-    @media (max-width: 600px) { .renshe-demo-bar-detail { display: none; } }
+    @media (max-width: 640px) {
+      .renshe-demo-bar { padding: 0 10px; font-size: 12px; gap: 6px; }
+      .renshe-demo-bar > div { gap: 10px; }
+      .renshe-demo-bar-detail { display: none; }
+    }
+    @media (max-width: 480px) {
+      .renshe-demo-bar-role-prefix { display: none; }
+    }
   `;
   document.head.appendChild(style);
 
@@ -199,15 +213,13 @@ function mountStaticDemoBar() {
   bar.id = 'renshe-static-demo-bar';
   bar.className = 'renshe-demo-bar no-print';
   const role = getSavedRole();
-  const roleLabel =
-    role === 'admin'
-      ? '切换角色：管理员 → 普通用户'
-      : '切换角色：普通用户 → 管理员';
+  const roleTarget =
+    role === 'admin' ? '管理员 → 普通用户' : '普通用户 → 管理员';
 
   bar.innerHTML = `
-    <span><strong>在线前端预览 · 模拟数据</strong><span class="renshe-demo-bar-detail"> · 支持双角色切换与制式表格预览打印</span></span>
+    <span><strong>在线预览</strong><span class="renshe-demo-bar-detail"> · 模拟数据 · 支持双角色切换与制式表格预览打印</span></span>
     <div>
-      <button type="button" data-static-role>${roleLabel}</button>
+      <button type="button" data-static-role><span class="renshe-demo-bar-role-prefix">切换角色：</span>${roleTarget}</button>
       <button type="button" data-static-home>回到大厅</button>
     </div>
   `;

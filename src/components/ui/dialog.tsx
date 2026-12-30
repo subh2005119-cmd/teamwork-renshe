@@ -38,8 +38,8 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'outline-0 fixed left-[50%] top-[50%] rounded-lg z-50 grid w-full max-w-xl translate-x-[-50%] translate-y-[-50%] gap-4',
-        'border-0.5 border-border-button bg-bg-base p-6 shadow-lg duration-200 sm:rounded-lg',
+        'outline-0 fixed left-[50%] top-[50%] rounded-lg z-50 grid w-[calc(100vw-1.5rem)] max-w-xl max-h-[90dvh] overflow-y-auto translate-x-[-50%] translate-y-[-50%] gap-4 sm:w-full',
+        'border-0.5 border-border-button bg-bg-base p-4 shadow-lg duration-200 sm:rounded-lg sm:p-6',
         'data-[state=open]:animate-in data-[state=closed]:animate-out',
         'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
         'data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -72,7 +72,7 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      '-mx-6 -mt-6 p-6 border-b-0.5 border-border-button',
+      '-mx-4 -mt-4 p-4 sm:-mx-6 sm:-mt-6 sm:p-6 border-b-0.5 border-border-button',
       'flex flex-col space-y-1.5 text-center sm:text-left',
       className,
     )}
@@ -88,7 +88,7 @@ const DialogFooter = ({
   <div
     className={cn(
       // '-mx-6 -mb-6 px-12 pt-4 pb-8',
-      'flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-4',
+      'flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-0 sm:space-x-4',
       className,
     )}
     {...props}

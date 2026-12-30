@@ -17,15 +17,18 @@ export const PdfSheet = ({
   hideModal,
   documentId,
   chunk,
-  width = '50vw',
+  width,
   height,
 }: IProps) => {
   return (
     <Sheet open onOpenChange={hideModal}>
       <SheetContent
-        className={cn(`max-w-full`)}
+        className={cn(
+          'flex flex-col max-w-none',
+          !width && 'w-full sm:w-[85vw] lg:w-[50vw]',
+        )}
         style={{
-          width: width,
+          width: width || undefined,
           height: height ? height : undefined,
         }}
       >

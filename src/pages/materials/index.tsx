@@ -10,8 +10,8 @@ export default function MaterialsPage() {
   return (
     <section className="gov-app flex h-full min-h-0 flex-col">
       <Header />
-      <main className="no-print mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6">
-        <div className="gov-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3.5 sm:px-5">
+      <main className="no-print mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-3 px-3 py-3.5 sm:gap-4 sm:px-6 sm:py-5">
+        <div className="gov-surface flex flex-wrap items-center justify-between gap-3 rounded-2xl px-3.5 py-3 sm:px-5 sm:py-3.5">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#dceeff] text-[#1558a0]">
               <FileText className="h-5 w-5" aria-hidden="true" />

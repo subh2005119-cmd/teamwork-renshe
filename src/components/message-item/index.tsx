@@ -105,9 +105,9 @@ const MessageItem = ({
   if (variant === 'service-hall') {
     if (isUser) {
       return (
-        <div className="mb-4 flex justify-end">
-          <div className="flex max-w-[82%] flex-col items-end gap-1.5">
-            <div className="gov-blue-bg w-full rounded-2xl rounded-tr-sm px-4 py-3 text-sm leading-relaxed text-white shadow-sm">
+        <div className="mb-3.5 flex justify-end sm:mb-4">
+          <div className="flex max-w-[92%] flex-col items-end gap-1.5 sm:max-w-[82%]">
+            <div className="gov-blue-bg w-full rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-sm sm:px-4 sm:py-3">
               <div className="flex items-center justify-between gap-3 text-[11px] text-blue-100">
                 <span>{item.voice ? '语音提问' : '文字提问'}</span>
               </div>
@@ -151,8 +151,8 @@ const MessageItem = ({
     }
 
     return (
-      <div className="mb-4 flex justify-start">
-        <div className="w-full max-w-3xl space-y-3 rounded-2xl rounded-tl-sm border border-[var(--gov-border)] bg-white p-4 shadow-sm sm:p-5">
+      <div className="mb-3.5 flex justify-start sm:mb-4">
+        <div className="min-w-0 w-full max-w-3xl space-y-3 overflow-hidden rounded-2xl rounded-tl-sm border border-[var(--gov-border)] bg-white p-3.5 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e5f0fa] pb-2.5 text-xs">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="font-bold text-[#1558a0]">人社智能助手</span>
@@ -212,7 +212,7 @@ const MessageItem = ({
           )}
 
           {messageContent && (
-            <div className="text-sm leading-relaxed text-[var(--gov-text)]">
+            <div className="min-w-0 break-words text-sm leading-relaxed text-[var(--gov-text)]">
               <MarkdownContent
                 loading={loading}
                 content={messageContent}

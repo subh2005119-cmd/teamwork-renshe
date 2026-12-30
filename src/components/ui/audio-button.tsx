@@ -548,10 +548,11 @@ export const AudioButton = ({
         </PopoverTrigger>
 
         <PopoverContent
-          align="center"
+          align="start"
           side="top"
           sideOffset={10}
-          className="w-64 p-2 shadow-lg border-none bg-popover/95 backdrop-blur"
+          collisionPadding={12}
+          className="w-64 max-w-[calc(100vw-24px)] p-2 shadow-lg border-none bg-popover/95 backdrop-blur"
           onCloseAutoFocus={(e) => e.preventDefault()}
         >
           <VoiceInputBox

@@ -39,6 +39,7 @@ export interface OfficialFormTemplate {
 export interface FormHeaderConfig {
   agencyTitle: string;
   regionCode: string;
+  verifyBaseUrl?: string;
 }
 
 const FORM_HEADER_CONFIG_KEY = 'renshe_official_form_header_v1';
@@ -46,6 +47,7 @@ const FORM_HEADER_CONFIG_KEY = 'renshe_official_form_header_v1';
 export const DEFAULT_FORM_HEADER_CONFIG: FormHeaderConfig = {
   agencyTitle: '河北省人力资源和社会保障厅统一制式',
   regionCode: '130500',
+  verifyBaseUrl: '',
 };
 
 export function readFormHeaderConfig(): FormHeaderConfig {
@@ -58,6 +60,7 @@ export function readFormHeaderConfig(): FormHeaderConfig {
         parsed.agencyTitle?.trim() || DEFAULT_FORM_HEADER_CONFIG.agencyTitle,
       regionCode:
         parsed.regionCode?.trim() || DEFAULT_FORM_HEADER_CONFIG.regionCode,
+      verifyBaseUrl: parsed.verifyBaseUrl?.trim() || '',
     };
   } catch {
     return DEFAULT_FORM_HEADER_CONFIG;

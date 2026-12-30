@@ -188,29 +188,31 @@ const Login = () => {
   };
 
   return (
-    <main className="gov-login gov-app flex min-h-screen w-full flex-col lg:flex-row">
-      <section className="gov-login-brand gov-blue-bg relative flex min-h-[17rem] flex-col justify-between overflow-hidden p-7 text-white sm:p-10 lg:w-5/12">
+    <main className="gov-login gov-app flex min-h-full w-full flex-col lg:flex-row">
+      <section className="gov-login-brand gov-blue-bg relative flex min-h-[12rem] flex-col justify-between overflow-hidden p-5 text-white sm:min-h-[17rem] sm:p-10 lg:w-5/12">
         <div className="gov-bg-layer" aria-hidden="true" />
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#1b68ba]/55 via-[#2979c2]/25 to-[#124f95]/60"
           aria-hidden="true"
         />
         <div className="relative z-10 flex items-center gap-3.5">
-          <BrandLogo className="h-16 w-16 sm:h-20 sm:w-20" />
+          <BrandLogo className="h-12 w-12 sm:h-20 sm:w-20" />
           <div>
-            <div className="text-lg font-bold tracking-wide sm:text-xl">
+            <div className="text-base font-bold tracking-wide sm:text-xl">
               人社智能问答系统
             </div>
-            <p className="mt-1 text-sm text-[#dceeff]">社区便民服务平台</p>
+            <p className="mt-0.5 text-xs text-[#dceeff] sm:mt-1 sm:text-sm">
+              社区便民服务平台
+            </p>
           </div>
         </div>
-        <div className="relative z-10 my-auto py-8 lg:py-16">
-          <h1 className="text-3xl font-bold leading-snug tracking-wide sm:text-4xl">
+        <div className="relative z-10 my-auto py-4 sm:py-8 lg:py-16">
+          <h1 className="text-2xl font-bold leading-snug tracking-wide sm:text-4xl">
             欢迎访问
             <br />
             人社智能问答系统
           </h1>
-          <p className="mt-4 text-sm leading-relaxed text-[#e4f2ff] sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-[#e4f2ff] sm:mt-4 sm:text-base">
             政策咨询 · 资料检索 · 智能问答
           </p>
         </div>
@@ -219,11 +221,11 @@ const Login = () => {
         </p>
       </section>
 
-      <section className="gov-login-workspace flex flex-1 flex-col justify-between p-5 sm:p-10">
+      <section className="gov-login-workspace flex flex-1 flex-col justify-between p-4 sm:p-10">
         <div className="flex justify-end">
           <LargeTextToggle />
         </div>
-        <div className="gov-surface mx-auto my-7 w-full max-w-md rounded-2xl p-6 shadow-lg sm:p-8">
+        <div className="gov-surface mx-auto my-4 w-full max-w-md rounded-2xl p-5 shadow-lg sm:my-7 sm:p-8">
           <div className="mb-6">
             <h2 className="text-xl font-bold sm:text-2xl">
               {title === 'login' ? '账号登录' : '注册新账号'}

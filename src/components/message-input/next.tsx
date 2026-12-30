@@ -100,17 +100,11 @@ export function NextMessageInput({
 
   if (variant === 'service-hall') {
     return (
-      <div className="border-t border-[var(--gov-border)] bg-[#eaf3fb] p-3.5 sm:p-4">
-        <form onSubmit={onSubmit} className="flex items-center gap-2.5">
-          {onVoiceSubmit && (
-            <div className="shrink-0">
-              <AudioButton
-                onSubmit={onVoiceSubmit}
-                showLabel
-                label={t('chat.voiceInput', { defaultValue: '语音输入' })}
-              />
-            </div>
-          )}
+      <div className="border-t border-[var(--gov-border)] bg-[#eaf3fb] p-2.5 sm:p-4">
+        <form
+          onSubmit={onSubmit}
+          className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2.5"
+        >
           <Textarea
             value={value}
             onChange={onInputChange}
@@ -119,43 +113,56 @@ export function NextMessageInput({
               '请输入您想咨询的人社问题，如养老转移、退休申领、医保异地备案…'
             }
             rows={1}
-            className="field-sizing-content min-h-[2.75rem] max-h-28 min-w-0 flex-1 resize-none rounded-xl border border-[var(--gov-border)] bg-white px-4 py-2.5 text-sm leading-6 text-[var(--gov-text)] shadow-none placeholder:text-[#72879b] focus-visible:border-[#2979c2] focus-visible:ring-0"
+            className="field-sizing-content order-1 min-h-[2.65rem] max-h-28 w-full min-w-0 resize-none rounded-xl border border-[var(--gov-border)] bg-white px-3.5 py-2 text-sm leading-6 text-[var(--gov-text)] shadow-none placeholder:text-[#72879b] focus-visible:border-[#2979c2] focus-visible:ring-0 sm:order-2 sm:min-h-[2.75rem] sm:flex-1 sm:px-4 sm:py-2.5"
             disabled={isUploading || disabled || sendLoading}
             onKeyDown={handleKeyDown}
           />
-          {onGenerateTable && !sendLoading && (
-            <button
-              type="button"
-              disabled={sendLoading || isUploading}
-              onClick={onGenerateTable}
-              title={t('chat.generateTable') || '生成业务表格'}
-              className="hidden shrink-0 items-center gap-1.5 rounded-xl border border-[var(--gov-border)] bg-white px-3 py-2.5 text-xs font-semibold text-[#1558a0] transition hover:bg-[#dceeff] disabled:opacity-50 sm:inline-flex"
-            >
-              <TableIcon className="h-4 w-4" aria-hidden="true" />
-              <span>生成表格</span>
-            </button>
-          )}
-          {sendLoading ? (
-            <button
-              type="button"
-              onClick={stopOutputMessage}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#e29c9c] bg-white px-4 py-2.5 text-sm font-semibold text-[#b91c1c] transition hover:bg-[#fef2f2]"
-            >
-              <CircleStop className="h-4 w-4" aria-hidden="true" />
-              <span>停止</span>
-            </button>
-          ) : (
-            <button
-              type="submit"
-              disabled={
-                sendDisabled || isUploading || sendLoading || !value.trim()
-              }
-              className="gov-primary-button shrink-0 px-5 py-2.5 text-sm"
-            >
-              <span>发送</span>
-              <Send className="h-4 w-4" aria-hidden="true" />
-            </button>
-          )}
+          <div className="order-2 flex items-center justify-between gap-2 sm:contents">
+            <div className="flex flex-wrap items-center gap-1.5 sm:contents">
+              {onVoiceSubmit && (
+                <div className="shrink-0 sm:order-1">
+                  <AudioButton
+                    onSubmit={onVoiceSubmit}
+                    showLabel
+                    label={t('chat.voiceInput', { defaultValue: '语音输入' })}
+                  />
+                </div>
+              )}
+              {onGenerateTable && !sendLoading && (
+                <button
+                  type="button"
+                  disabled={sendLoading || isUploading}
+                  onClick={onGenerateTable}
+                  title={t('chat.generateTable') || '生成业务表格'}
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[var(--gov-border)] bg-white px-3 py-2 text-xs font-semibold text-[#1558a0] transition hover:bg-[#dceeff] disabled:opacity-50 sm:order-3 sm:py-2.5"
+                >
+                  <TableIcon className="h-4 w-4" aria-hidden="true" />
+                  <span>生成表格</span>
+                </button>
+              )}
+            </div>
+            {sendLoading ? (
+              <button
+                type="button"
+                onClick={stopOutputMessage}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-[#e29c9c] bg-white px-4 py-2 text-sm font-semibold text-[#b91c1c] transition hover:bg-[#fef2f2] sm:order-4 sm:py-2.5"
+              >
+                <CircleStop className="h-4 w-4" aria-hidden="true" />
+                <span>停止</span>
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={
+                  sendDisabled || isUploading || sendLoading || !value.trim()
+                }
+                className="gov-primary-button shrink-0 px-4 py-2 text-sm sm:order-4 sm:px-5 sm:py-2.5"
+              >
+                <span>发送</span>
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </form>
       </div>
     );
@@ -225,7 +232,7 @@ export function NextMessageInput({
         />
         
         <div
-          className={cn('flex items-center justify-between gap-1.5', {
+          className={cn('flex flex-wrap items-center justify-between gap-1.5', {
             'justify-end': !showUploadIcon,
           })}
         >

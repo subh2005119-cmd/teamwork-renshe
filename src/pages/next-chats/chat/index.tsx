@@ -310,8 +310,8 @@ export default function Chat() {
     return (
       <section className="gov-app flex h-full flex-col overflow-auto">
         <Header />
-        <div className="flex items-center justify-between gap-3 p-5">
-          <span className="text-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3 sm:p-5">
+          <span className="text-lg sm:text-2xl">
             {t('chat.multipleModels')} ({chatBoxIds.length}/3)
           </span>
           <Button variant={'ghost'} onClick={switchDebugMode}>
@@ -335,9 +335,9 @@ export default function Chat() {
       <Header />
 
       {/* 贴近 renshe-web-new 的主工作区：顶部仅保留「当前咨询入口 + 业务材料管理」两个标签，删去新咨询 */}
-      <main className="no-print mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-3.5 px-4 py-4 sm:px-6">
+      <main className="no-print mx-auto flex min-h-0 w-full max-w-6xl flex-1 flex-col gap-2.5 px-2.5 py-2.5 sm:gap-3.5 sm:px-6 sm:py-4">
         <section
-          className="gov-surface flex shrink-0 flex-wrap items-center justify-between gap-2.5 rounded-2xl px-3 py-2.5 sm:px-4"
+          className="gov-surface flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-2xl px-2.5 py-2 sm:gap-2.5 sm:px-4 sm:py-2.5"
           aria-label="服务入口切换"
         >
           <div className="flex flex-wrap items-center gap-1.5" role="tablist">
@@ -412,21 +412,21 @@ export default function Chat() {
         </section>
 
         {activeTab === 'chat' ? (
-          <section className="gov-surface flex min-h-0 flex-1 flex-col overflow-clip rounded-2xl">
-            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--gov-border)] bg-[#eaf3fb] px-4 py-2.5 text-xs text-[var(--gov-muted)]">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#1f75cb] px-2 py-0.5 font-semibold text-white">
+          <section className="gov-surface flex min-h-0 min-w-0 flex-1 flex-col overflow-clip rounded-2xl">
+            <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--gov-border)] bg-[#eaf3fb] px-3 py-2 text-xs text-[var(--gov-muted)] sm:px-4 sm:py-2.5">
+              <div className="flex min-w-0 flex-wrap items-center gap-2">
+                <span className="shrink-0 rounded-md bg-[#1f75cb] px-2 py-0.5 font-semibold text-white">
                   {entryMeta.label}
                 </span>
-                <span>{entryMeta.shortDesc}</span>
+                <span className="break-words">{entryMeta.shortDesc}</span>
               </div>
               {data?.name && (
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="rounded-md border border-[#c4daee] bg-white px-2 py-0.5 font-medium text-[#1558a0]">
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs">
+                  <span className="max-w-full truncate rounded-md border border-[#c4daee] bg-white px-2 py-0.5 font-medium text-[#1558a0]">
                     当前咨询：{data.name}
                   </span>
                   {data.business_type_name && (
-                    <span className="rounded-md bg-[#dceeff] px-2 py-0.5 font-semibold text-[#1558a0]">
+                    <span className="shrink-0 rounded-md bg-[#dceeff] px-2 py-0.5 font-semibold text-[#1558a0]">
                       {data.business_type_name}
                     </span>
                   )}

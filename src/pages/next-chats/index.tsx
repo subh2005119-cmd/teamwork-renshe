@@ -241,8 +241,8 @@ export default function ChatList() {
   // 普通用户视图（方案 B）：隐藏所有他人卡片和筛选杂项，极简留白居中突出「+ 新建聊天」大按钮
   if (!isAdminLike) {
     return (
-      <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-5 py-6">
-        <div className="flex items-center justify-between gap-3">
+      <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center gap-4 py-4 sm:gap-5 sm:py-6">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#b9d6f2] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1558a0]">
             <span>当前入口：{activeEntryMeta.label}</span>
           </span>
@@ -256,7 +256,7 @@ export default function ChatList() {
           </button>
         </div>
 
-        <div className="gov-surface flex flex-col items-center rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-16">
+        <div className="gov-surface flex flex-col items-center rounded-3xl px-5 py-10 text-center sm:px-12 sm:py-16">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#4a9fe0] to-[#1565c0] text-white shadow-md">
             <MessageSquarePlus className="h-8 w-8" aria-hidden="true" />
           </div>
@@ -424,7 +424,7 @@ export default function ChatList() {
       )}
       {(data.dialogs?.length > 0 || hasActiveFilter) && (
         <>
-          <div className="gov-surface rounded-2xl p-5">
+          <div className="gov-surface rounded-2xl p-3.5 sm:p-5">
             <ListFilterBar
               title={t('chat.chatApps')}
               icon="chats"
@@ -433,6 +433,7 @@ export default function ChatList() {
               filters={filters}
               value={filterValue}
               onChange={handleFilterChange}
+              className="mb-0"
             >
               <Button onClick={handleShowCreateModal}>
                 <Plus className="h-4 w-4" />

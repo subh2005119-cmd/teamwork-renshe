@@ -183,22 +183,22 @@ export default function Dashboard() {
           />
         </svg>
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-11 text-center sm:px-6 sm:py-14">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 py-1.5 text-xs font-medium tracking-wider text-blue-50 backdrop-blur-sm">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 text-center sm:px-6 sm:py-14">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border border-white/25 bg-white/12 px-3.5 py-1.5 text-xs font-medium tracking-wider text-blue-50 backdrop-blur-sm sm:px-4">
             <span>社区人社便民服务平台</span>
             <span aria-hidden="true">·</span>
             <span>社保 · 医保 · 就业一站式服务</span>
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-wider text-white drop-shadow-sm sm:text-4xl lg:text-[2.6rem]">
+          <h1 className="mt-3.5 text-2xl font-bold tracking-wider text-white drop-shadow-sm sm:mt-4 sm:text-4xl lg:text-[2.6rem]">
             欢迎进入社区人社便民服务大厅
           </h1>
-          <p className="mx-auto mt-3.5 max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-[15px]">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-blue-100 sm:mt-3.5 sm:text-[15px]">
             为您提供政策智能问答、医保与社保专项咨询、就业创业指导及官方制式业务申请单在线填报打印
           </p>
         </div>
       </section>
 
-      <div className="gov-page space-y-9 py-8 sm:py-9">
+      <div className="gov-page space-y-7 py-5 sm:space-y-9 sm:py-9">
         {/* 中部核心便民服务：纯白卡片 + 图标标题横排 + 15字内短介绍 + 2个关键词标签 + 底部浅蓝入口条 */}
         <section aria-labelledby="core-services">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2">

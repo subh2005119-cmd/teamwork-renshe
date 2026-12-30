@@ -1,4 +1,7 @@
 .markdownContentWrapper {
+  min-width: 0;
+  overflow-wrap: anywhere;
+
   :global(section.think) {
     padding-left: 10px;
     color: #8b8b8b;
@@ -10,14 +13,34 @@
     padding-left: 10px;
     border-left: 4px solid #ccc;
   }
+  :global(img) {
+    max-width: 100%;
+    height: auto;
+  }
+  :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  :global(th),
+  :global(td) {
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--gov-border, #c4daee);
+    vertical-align: top;
+  }
+  :global(th) {
+    background: #eef6fd;
+    font-weight: 600;
+    white-space: nowrap;
+  }
 }
 
 .referencePopoverWrapper {
-  max-width: 50vw;
+  max-width: min(92vw, 48rem);
 }
 
 .referenceChunkImage {
-  width: 10vw;
+  width: 72px;
+  max-width: 24vw;
   object-fit: contain;
 }
 
@@ -29,7 +52,7 @@
 }
 
 .referenceImagePreview {
-  max-width: 45vw;
+  max-width: min(88vw, 45rem);
   max-height: 45vh;
 }
 .chunkContentText {

@@ -3,8 +3,16 @@ import {
   OfficialFormCategory,
   OfficialFormTemplate,
 } from '@/data/official-form-templates';
-import { Eye, FileCheck2, Printer, Search, Table2 } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  ChevronRight,
+  Eye,
+  FileCheck2,
+  Printer,
+  Search,
+  Table2,
+} from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
 import { FormPrefillContext, PdfMaterialModal } from './pdf-material-modal';
 
 interface MaterialsPanelProps {
@@ -24,8 +32,10 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
   const [selectedId, setSelectedId] = useState<string>(
     OFFICIAL_FORM_TEMPLATES[0].id,
   );
+  const [mobileView, setMobileView] = useState<'list' | 'detail'>('list');
   const [previewTemplate, setPreviewTemplate] =
     useState<OfficialFormTemplate | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const filteredTemplates = useMemo(() => {
     const kw = keyword.trim().toLowerCase();
@@ -51,9 +61,22 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
     [filteredTemplates, selectedId],
   );
 
+  const handleSelectTemplate = (tplId: string) => {
+    setSelectedId(tplId);
+    setMobileView('detail');
+    sectionRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <section className="flex min-h-0 flex-1 flex-col gap-3.5 overflow-auto">
-      <div className="gov-surface flex flex-col items-stretch justify-between gap-3 rounded-2xl bg-white p-4 sm:flex-row sm:items-center">
+    <section
+      ref={sectionRef}
+      className="flex min-h-0 flex-1 flex-col gap-3 overflow-auto sm:gap-3.5"
+    >
+      <div
+        className={`gov-surface flex-col items-stretch justify-between gap-3 rounded-2xl bg-white p-3.5 sm:flex-row sm:items-center sm:p-4 ${
+          mobileView === 'detail' ? 'hidden lg:flex' : 'flex'
+        }`}
+      >
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold text-[var(--gov-muted)]">
             模板分类：
@@ -91,7 +114,11 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
       </div>
 
       <div className="grid flex-1 grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="gov-surface flex flex-col gap-2.5 rounded-2xl bg-white p-4 lg:col-span-5">
+        <div
+          className={`gov-surface flex-col gap-2.5 rounded-2xl bg-white p-3.5 sm:p-4 lg:col-span-5 ${
+            mobileView === 'detail' ? 'hidden lg:flex' : 'flex'
+          }`}
+        >
           <div className="flex items-center justify-between border-b border-[var(--gov-border)] pb-2.5 text-xs font-bold text-[#1558a0]">
             <span>官方制式业务申请单（{filteredTemplates.length} 份）</span>
             <span className="font-normal text-[var(--gov-muted)]">
@@ -110,7 +137,7 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
                   <button
                     key={tpl.id}
                     type="button"
-                    onClick={() => setSelectedId(tpl.id)}
+                    onClick={() => handleSelectTemplate(tpl.id)}
                     className={`w-full rounded-xl border p-3.5 text-left transition ${
                       active
                         ? 'border-[#2979c2] bg-[#ecf5fd] shadow-sm'
@@ -125,25 +152,34 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
                         {tpl.category}
                       </span>
                     </div>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] text-[var(--gov-muted)]">
-                      <span className="rounded bg-[#f1f6fb] px-1.5 py-0.5 font-mono text-[#355474]">
-                        制式 #{tpl.code}
-                      </span>
-                      <span className="inline-flex items-center gap-0.5 rounded bg-[#f1f6fb] px-1.5 py-0.5 text-[#355474]">
-                        {tpl.layout === 'table' ? (
-                          <>
-                            <Table2 className="h-3 w-3" aria-hidden="true" />
-                            明细表版式
-                          </>
-                        ) : (
-                          <>
-                            <FileCheck2 className="h-3 w-3" aria-hidden="true" />
-                            字段清单版式
-                          </>
-                        )}
-                      </span>
-                      <span className="truncate">
-                        {tpl.aliases.slice(0, 3).join(' · ')}
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[var(--gov-muted)]">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                        <span className="rounded bg-[#f1f6fb] px-1.5 py-0.5 font-mono text-[#355474]">
+                          制式 #{tpl.code}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 rounded bg-[#f1f6fb] px-1.5 py-0.5 text-[#355474]">
+                          {tpl.layout === 'table' ? (
+                            <>
+                              <Table2 className="h-3 w-3" aria-hidden="true" />
+                              明细表版式
+                            </>
+                          ) : (
+                            <>
+                              <FileCheck2
+                                className="h-3 w-3"
+                                aria-hidden="true"
+                              />
+                              字段清单版式
+                            </>
+                          )}
+                        </span>
+                        <span className="truncate">
+                          {tpl.aliases.slice(0, 3).join(' · ')}
+                        </span>
+                      </div>
+                      <span className="inline-flex shrink-0 items-center gap-0.5 font-semibold text-[#1558a0] lg:hidden">
+                        <span>查看详情</span>
+                        <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </div>
                   </button>
@@ -153,7 +189,24 @@ export function MaterialsPanel({ prefill }: MaterialsPanelProps = {}) {
           )}
         </div>
 
-        <div className="gov-surface rounded-2xl bg-white p-5 sm:p-6 lg:col-span-7">
+        <div
+          className={`gov-surface rounded-2xl bg-white p-4 sm:p-6 lg:col-span-7 ${
+            mobileView === 'list' ? 'hidden lg:block' : 'block'
+          }`}
+        >
+          <div className="mb-3 flex items-center justify-between border-b border-[var(--gov-border)] pb-3 lg:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileView('list')}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--gov-border)] bg-[#f4f9fd] px-3 py-1.5 text-xs font-semibold text-[#1558a0] hover:bg-[#dceeff]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>返回申请单列表</span>
+            </button>
+            <span className="text-xs text-[var(--gov-muted)]">
+              共 {filteredTemplates.length} 份模板
+            </span>
+          </div>
           {!selectedTemplate ? (
             <div className="flex h-full items-center justify-center text-sm text-[var(--gov-muted)]">
               请在左侧选择一份制式业务申请单。

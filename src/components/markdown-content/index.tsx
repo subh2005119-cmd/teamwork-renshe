@@ -23,6 +23,7 @@ import {
   preprocessLaTeX,
   replaceTextByOldReg,
 } from '@/utils/chat';
+import * as PopoverPrimitive from '@radix-ui/react-popover';
 import classNames from 'classnames';
 import { omit } from 'lodash';
 import reactStringReplace from 'react-string-replace';
@@ -141,7 +142,7 @@ const MarkdownContent = ({
       } = getReferenceInfo(chunkIndex);
 
       return (
-        <div key={chunkItem?.id} className="flex gap-2">
+        <div key={chunkItem?.id} className="flex flex-col gap-2 sm:flex-row">
           {imageId && (
             <HoverCard>
               <HoverCardTrigger>
@@ -158,7 +159,7 @@ const MarkdownContent = ({
               </HoverCardContent>
             </HoverCard>
           )}
-          <div className={'space-y-2 max-w-[40vw]'}>
+          <div className="min-w-0 flex-1 space-y-2 sm:max-w-[40vw]">
             <div
               dangerouslySetInnerHTML={{
                 __html: DOMPurify.sanitize(chunkItem?.content ?? ''),
@@ -206,16 +207,25 @@ const MarkdownContent = ({
         const chunkIndex = getChunkIndex(match);
 
         return (
-          <HoverCard key={i}>
-            <HoverCardTrigger>
-              <span className="text-text-secondary bg-bg-card rounded-2xl px-1 mx-1 text-nowrap">
+          <PopoverPrimitive.Root key={i}>
+            <PopoverPrimitive.Trigger asChild>
+              <button
+                type="button"
+                className="mx-1 inline-flex cursor-pointer items-center rounded-2xl bg-bg-card px-1.5 py-0.5 text-xs text-text-secondary text-nowrap hover:bg-[#dceeff] hover:text-[#1558a0]"
+              >
                 Fig. {chunkIndex + 1}
-              </span>
-            </HoverCardTrigger>
-            <HoverCardContent className="max-w-3xl">
-              {getPopoverContent(chunkIndex)}
-            </HoverCardContent>
-          </HoverCard>
+              </button>
+            </PopoverPrimitive.Trigger>
+            <PopoverPrimitive.Portal>
+              <PopoverPrimitive.Content
+                sideOffset={6}
+                collisionPadding={12}
+                className="z-50 w-[calc(100vw-2rem)] max-w-2xl rounded-xl border border-border-button bg-bg-base p-3.5 text-text-primary shadow-lg outline-none sm:w-auto sm:p-4"
+              >
+                {getPopoverContent(chunkIndex)}
+              </PopoverPrimitive.Content>
+            </PopoverPrimitive.Portal>
+          </PopoverPrimitive.Root>
         );
       });
 
@@ -233,6 +243,20 @@ const MarkdownContent = ({
         {
           'custom-typography': ({ children }: { children: string }) =>
             renderReference(children),
+          table(props: any) {
+            const { children, ...rest } = props;
+            const restProps = omit(rest, 'node');
+            return (
+              <div className="my-2.5 w-full overflow-x-auto rounded-lg border border-[var(--gov-border)]">
+                <table
+                  {...restProps}
+                  className="w-full min-w-[360px] border-collapse text-left text-xs sm:text-sm"
+                >
+                  {children}
+                </table>
+              </div>
+            );
+          },
           code(props: any) {
             const { children, className, ...rest } = props;
             const restProps = omit(rest, 'node');

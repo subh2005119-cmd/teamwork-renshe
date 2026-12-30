@@ -45,11 +45,24 @@
     text-align: justify;
   }
   .messageEmpty {
-    width: 300px;
+    width: 100%;
+    max-width: 300px;
   }
 
   .thumbnailImg {
     max-width: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  .messageItem {
+    padding: 14px 0;
+    .messageItemSectionLeft {
+      width: 100%;
+    }
+    .messageItemContent {
+      gap: 10px;
+    }
   }
 }
 

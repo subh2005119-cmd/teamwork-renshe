@@ -134,11 +134,11 @@ export function RAGFlowPagination({
   }, [pages, currentPage]);
 
   return (
-    <section className="flex items-center justify-end text-text-sub-title-invert">
-      <span className="mr-4 text-text-primary">
+    <section className="flex flex-wrap items-center justify-between gap-2.5 sm:justify-end sm:gap-4 text-text-sub-title-invert">
+      <span className="text-xs sm:text-sm text-text-primary">
         {t('pagination.total', { total: total })}
       </span>
-      <Pagination className="w-auto mx-0 mr-4">
+      <Pagination className="w-auto mx-0">
         <PaginationContent>
           <PaginationItem>
             <PaginationPrevious onClick={handlePreviousPageChange} />

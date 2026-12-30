@@ -365,11 +365,19 @@ a:focus-visible {
   }
 }
 @media (max-width: 639px) {
+  html[data-elderly='true'] {
+    font-size: 17.5px;
+  }
   .gov-header .gov-accessibility-toggle {
-    padding: 0.4rem;
+    padding: 0.4rem 0.55rem;
   }
   .gov-header .gov-accessibility-toggle > span:first-child {
     display: none;
+  }
+  .gov-entry-tab {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.84rem;
+    gap: 0.35rem;
   }
   .gov-settings-sidebar {
     width: 100%;
@@ -416,5 +424,20 @@ a:focus-visible {
     border: none !important;
     box-shadow: none !important;
     background: #ffffff !important;
+  }
+  .gov-form-qr-box {
+    width: 96px !important;
+    height: 96px !important;
+    padding: 6px !important;
+    border: 1px solid #000000 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .gov-form-qr-box svg {
+    width: 82px !important;
+    height: 82px !important;
+    display: block !important;
   }
 }
